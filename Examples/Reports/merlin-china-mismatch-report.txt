@@ -1,0 +1,72 @@
+Wi-Fi Analyzer Report
+Captured: 2025-01-15T00:00:00Z
+Interface: en0
+Observed networks: 3
+Source backends: airport
+Strongest RSSI: -44 dBm
+Stability: 35%
+Confidence: 45% (low)
+Region: CN [router-country hint only; no explicit physical region selected]
+Same-LAN fingerprints: 1
+
+Top Findings:
+- Prefer 5GHz channel 161 (80MHz) [score: 80.4, confidence: 37%]
+- 7 warning(s) require review before making a final channel change.
+- Nearby router country codes hint at a China deployment, but no explicit physical region was selected. China-oriented guidance stays conservative and must not be treated as a legality claim.
+- Strongest observed network: AsusMain_5G | band: 5GHz | channel: 149 | RSSI: -44 dBm | SNR: n/a | source: airport
+- Merlin confirmations: 1; ASUS/topology hints: 4.
+
+Warnings:
+- [WARNING] Some airport fields were missing or redacted.
+- [WARNING] 40 MHz operation in 2.4 GHz is likely widening interference.
+- [INFO] China-oriented guidance is hint-only because no physical region was explicitly selected.
+- [INFO] Observed router country mode conflicts with China-oriented environment hints.
+- [INFO] Recommendation confidence is limited.
+- [INFO] Guest SSID naming may reflect ASUS or Merlin guest profiles.
+- [INFO] IoT SSID naming suggests a dedicated device segment may be configured.
+
+Region Notes:
+- Nearby router country codes hint at a China deployment, but no explicit physical region was selected. China-oriented guidance stays conservative and must not be treated as a legality claim.
+- Observed router country codes: AU, CN.
+- Country-mode mismatch signals: AU.
+
+Scope Limits:
+- macOS scan APIs can miss SSID, BSSID, noise, channel-width, or country-code fields; missing values stay empty instead of being fabricated.
+- Private `airport` access is best-effort only and can disappear or fail on future macOS releases.
+- Same-LAN probing is unavailable in stock builds unless a custom probe implementation is injected.
+- No explicit physical region was selected, so China-oriented guidance is compatibility-only and not a legality determination.
+
+Merlin Evidence & Hints:
+- Confirmed Merlin: Same-LAN fingerprint exposes Merlin-specific branding via httpTitle. | confidence: 98% | source: same-lan-httpTitle:asuswrt-merlin
+- ASUS vendor hint: Observed 3 passive ASUS vendor signal(s) from BSSID OUI or SSID naming. | confidence: 74% | source: passive-asus-vendor-signals
+- Topology hint: SSID family 'asusmain' groups 3 radios across 2.4GHz, 5GHz, which looks AiMesh-like. | confidence: 74% | source: passive-aimesh-grouping
+- Topology hint: Guest SSID naming patterns are present in the current scan set. | confidence: 60% | source: passive-guest-ssid-patterns
+- Topology hint: IoT-focused SSID naming patterns are present in the current scan set. | confidence: 62% | source: passive-iot-ssid-patterns
+
+Provenance:
+- Recommended backend: airport
+- Observed backends: airport
+- airport | observations: 3 | Parsed from private airport scan output.
+- Supported exports: json [provenance, warnings]; text [provenance, warnings]
+
+Ranked Recommendations:
+1. Prefer 5GHz channel 161 (80MHz) | band: 5GHz | channel: 161 | width: 80MHz | score: 80.4 | confidence: 37%
+   - Low overlap pressure from nearby BSSIDs keeps this channel comparatively clean.
+   - Sparse or shifting scan history limits certainty, so monitor this channel over additional scans.
+2. Prefer 5GHz channel 36 (80MHz) | band: 5GHz | channel: 36 | width: 80MHz | score: 78.8 | confidence: 37%
+   - Low overlap pressure from nearby BSSIDs keeps this channel comparatively clean.
+   - Sparse or shifting scan history limits certainty, so monitor this channel over additional scans.
+3. Prefer 5GHz channel 40 (80MHz) | band: 5GHz | channel: 40 | width: 80MHz | score: 78.8 | confidence: 37%
+   - Low overlap pressure from nearby BSSIDs keeps this channel comparatively clean.
+   - Sparse or shifting scan history limits certainty, so monitor this channel over additional scans.
+4. Prefer 5GHz channel 44 (80MHz) | band: 5GHz | channel: 44 | width: 80MHz | score: 78.8 | confidence: 37%
+   - Low overlap pressure from nearby BSSIDs keeps this channel comparatively clean.
+   - Sparse or shifting scan history limits certainty, so monitor this channel over additional scans.
+5. Prefer 5GHz channel 48 (80MHz) | band: 5GHz | channel: 48 | width: 80MHz | score: 78.8 | confidence: 37%
+   - Low overlap pressure from nearby BSSIDs keeps this channel comparatively clean.
+   - Sparse or shifting scan history limits certainty, so monitor this channel over additional scans.
+
+Observed Networks:
+- AsusMain_5G | band: 5GHz | channel: 149 | RSSI: -44 dBm | SNR: n/a | source: airport
+- AsusMain_Guest | band: 5GHz | channel: 153 | RSSI: -52 dBm | SNR: n/a | source: airport
+- AsusMain_IoT_2G | band: 2.4GHz | channel: 6 | RSSI: -58 dBm | SNR: n/a | source: airport

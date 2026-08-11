@@ -1,0 +1,808 @@
+{
+  "analysis" : {
+    "channelAssessments" : [
+      {
+        "band" : "5GHz",
+        "channel" : 161,
+        "interfererCount" : 1,
+        "isDFS" : false,
+        "overlapPressure" : 0.354,
+        "reasons" : [
+          "Low overlap pressure from nearby BSSIDs keeps this channel comparatively clean.",
+          "Sparse or shifting scan history limits certainty, so monitor this channel over additional scans.",
+          "China-oriented compatibility guidance prefers upper non-DFS channels 149, 153, 157, and 161 when they are clean."
+        ],
+        "recommendedWidth" : "80MHz",
+        "score" : 80.4
+      },
+      {
+        "band" : "5GHz",
+        "channel" : 36,
+        "interfererCount" : 0,
+        "isDFS" : false,
+        "overlapPressure" : 0,
+        "reasons" : [
+          "Low overlap pressure from nearby BSSIDs keeps this channel comparatively clean.",
+          "Sparse or shifting scan history limits certainty, so monitor this channel over additional scans.",
+          "This lower 5 GHz channel is commonly used in China deployments, but it ranks behind the cleaner upper non-DFS set when both are available.",
+          "No direct interferers were observed on this candidate during the latest scan."
+        ],
+        "recommendedWidth" : "80MHz",
+        "score" : 78.8
+      },
+      {
+        "band" : "5GHz",
+        "channel" : 40,
+        "interfererCount" : 0,
+        "isDFS" : false,
+        "overlapPressure" : 0,
+        "reasons" : [
+          "Low overlap pressure from nearby BSSIDs keeps this channel comparatively clean.",
+          "Sparse or shifting scan history limits certainty, so monitor this channel over additional scans.",
+          "This lower 5 GHz channel is commonly used in China deployments, but it ranks behind the cleaner upper non-DFS set when both are available.",
+          "No direct interferers were observed on this candidate during the latest scan."
+        ],
+        "recommendedWidth" : "80MHz",
+        "score" : 78.8
+      },
+      {
+        "band" : "5GHz",
+        "channel" : 44,
+        "interfererCount" : 0,
+        "isDFS" : false,
+        "overlapPressure" : 0,
+        "reasons" : [
+          "Low overlap pressure from nearby BSSIDs keeps this channel comparatively clean.",
+          "Sparse or shifting scan history limits certainty, so monitor this channel over additional scans.",
+          "This lower 5 GHz channel is commonly used in China deployments, but it ranks behind the cleaner upper non-DFS set when both are available.",
+          "No direct interferers were observed on this candidate during the latest scan."
+        ],
+        "recommendedWidth" : "80MHz",
+        "score" : 78.8
+      },
+      {
+        "band" : "5GHz",
+        "channel" : 48,
+        "interfererCount" : 0,
+        "isDFS" : false,
+        "overlapPressure" : 0,
+        "reasons" : [
+          "Low overlap pressure from nearby BSSIDs keeps this channel comparatively clean.",
+          "Sparse or shifting scan history limits certainty, so monitor this channel over additional scans.",
+          "This lower 5 GHz channel is commonly used in China deployments, but it ranks behind the cleaner upper non-DFS set when both are available.",
+          "No direct interferers were observed on this candidate during the latest scan."
+        ],
+        "recommendedWidth" : "80MHz",
+        "score" : 78.8
+      },
+      {
+        "band" : "2.4GHz",
+        "channel" : 1,
+        "interfererCount" : 0,
+        "isDFS" : false,
+        "overlapPressure" : 0,
+        "reasons" : [
+          "Low overlap pressure from nearby BSSIDs keeps this channel comparatively clean.",
+          "Sparse or shifting scan history limits certainty, so monitor this channel over additional scans.",
+          "China-oriented compatibility guidance keeps 20 MHz operation on 1, 6, or 11 because bonded channels were observed nearby.",
+          "No direct interferers were observed on this candidate during the latest scan."
+        ],
+        "recommendedWidth" : "20MHz",
+        "score" : 75.8
+      },
+      {
+        "band" : "2.4GHz",
+        "channel" : 11,
+        "interfererCount" : 0,
+        "isDFS" : false,
+        "overlapPressure" : 0,
+        "reasons" : [
+          "Low overlap pressure from nearby BSSIDs keeps this channel comparatively clean.",
+          "Sparse or shifting scan history limits certainty, so monitor this channel over additional scans.",
+          "China-oriented compatibility guidance keeps 20 MHz operation on 1, 6, or 11 because bonded channels were observed nearby.",
+          "No direct interferers were observed on this candidate during the latest scan."
+        ],
+        "recommendedWidth" : "20MHz",
+        "score" : 75.8
+      },
+      {
+        "band" : "5GHz",
+        "channel" : 157,
+        "interfererCount" : 2,
+        "isDFS" : false,
+        "overlapPressure" : 0.823,
+        "reasons" : [
+          "Moderate channel pressure keeps this option usable without being the cleanest choice.",
+          "Sparse or shifting scan history limits certainty, so monitor this channel over additional scans.",
+          "China-oriented compatibility guidance prefers upper non-DFS channels 149, 153, 157, and 161 when they are clean."
+        ],
+        "recommendedWidth" : "80MHz",
+        "score" : 70.7
+      },
+      {
+        "band" : "5GHz",
+        "channel" : 153,
+        "interfererCount" : 2,
+        "isDFS" : false,
+        "overlapPressure" : 1.836,
+        "reasons" : [
+          "Higher overlap pressure limits headroom, but this channel still ranks above noisier alternatives.",
+          "Sparse or shifting scan history limits certainty, so monitor this channel over additional scans.",
+          "China-oriented compatibility guidance prefers upper non-DFS channels 149, 153, 157, and 161 when they are clean."
+        ],
+        "recommendedWidth" : "80MHz",
+        "score" : 49.7
+      },
+      {
+        "band" : "5GHz",
+        "channel" : 149,
+        "interfererCount" : 2,
+        "isDFS" : false,
+        "overlapPressure" : 1.863,
+        "reasons" : [
+          "Higher overlap pressure limits headroom, but this channel still ranks above noisier alternatives.",
+          "Sparse or shifting scan history limits certainty, so monitor this channel over additional scans.",
+          "China-oriented compatibility guidance prefers upper non-DFS channels 149, 153, 157, and 161 when they are clean."
+        ],
+        "recommendedWidth" : "80MHz",
+        "score" : 49.2
+      },
+      {
+        "band" : "2.4GHz",
+        "channel" : 6,
+        "interfererCount" : 1,
+        "isDFS" : false,
+        "overlapPressure" : 1.233,
+        "reasons" : [
+          "Higher overlap pressure limits headroom, but this channel still ranks above noisier alternatives.",
+          "Sparse or shifting scan history limits certainty, so monitor this channel over additional scans.",
+          "China-oriented compatibility guidance keeps 20 MHz operation on 1, 6, or 11 because bonded channels were observed nearby."
+        ],
+        "recommendedWidth" : "20MHz",
+        "score" : 48.3
+      }
+    ],
+    "confidence" : 0.45,
+    "confidenceLevel" : "low",
+    "merlinEvidence" : [
+      {
+        "confidence" : 0.98,
+        "kind" : "confirmedMerlin",
+        "source" : "same-lan-httpTitle:asuswrt-merlin",
+        "summary" : "Same-LAN fingerprint exposes Merlin-specific branding via httpTitle."
+      },
+      {
+        "confidence" : 0.74,
+        "kind" : "vendorHint",
+        "source" : "passive-asus-vendor-signals",
+        "summary" : "Observed 3 passive ASUS vendor signal(s) from BSSID OUI or SSID naming."
+      },
+      {
+        "confidence" : 0.74,
+        "kind" : "topologyHint",
+        "source" : "passive-aimesh-grouping",
+        "summary" : "SSID family 'asusmain' groups 3 radios across 2.4GHz, 5GHz, which looks AiMesh-like."
+      },
+      {
+        "confidence" : 0.6,
+        "kind" : "topologyHint",
+        "source" : "passive-guest-ssid-patterns",
+        "summary" : "Guest SSID naming patterns are present in the current scan set."
+      },
+      {
+        "confidence" : 0.62,
+        "kind" : "topologyHint",
+        "source" : "passive-iot-ssid-patterns",
+        "summary" : "IoT-focused SSID naming patterns are present in the current scan set."
+      }
+    ],
+    "networkCount" : 3,
+    "observationMetrics" : [
+      {
+        "band" : "5GHz",
+        "compositeScore" : 0.851,
+        "derivedSNR" : 48,
+        "noiseScore" : 0.88,
+        "observationID" : "asus-main-5g",
+        "overlapPressure" : 0.563,
+        "primaryChannel" : 149,
+        "rssiScore" : 1,
+        "snrScore" : 1,
+        "stabilityScore" : 0.35
+      },
+      {
+        "band" : "5GHz",
+        "compositeScore" : 0.821,
+        "derivedSNR" : 39,
+        "noiseScore" : 0.84,
+        "observationID" : "asus-guest-5g",
+        "overlapPressure" : 0.585,
+        "primaryChannel" : 153,
+        "rssiScore" : 0.95,
+        "snrScore" : 0.975,
+        "stabilityScore" : 0.35
+      },
+      {
+        "band" : "2.4GHz",
+        "compositeScore" : 0.753,
+        "derivedSNR" : 32,
+        "noiseScore" : 0.8,
+        "observationID" : "asus-iot-24g",
+        "overlapPressure" : 0,
+        "primaryChannel" : 6,
+        "rssiScore" : 0.8,
+        "snrScore" : 0.8,
+        "stabilityScore" : 0.35
+      }
+    ],
+    "recommendations" : [
+      {
+        "band" : "5GHz",
+        "channel" : 161,
+        "channelWidth" : "80MHz",
+        "confidence" : 0.37,
+        "confidenceLevel" : "low",
+        "kind" : "channel",
+        "reasons" : [
+          "Low overlap pressure from nearby BSSIDs keeps this channel comparatively clean.",
+          "Sparse or shifting scan history limits certainty, so monitor this channel over additional scans.",
+          "China-oriented compatibility guidance prefers upper non-DFS channels 149, 153, 157, and 161 when they are clean.",
+          "Nearby router country codes hint at China, so conservative China-oriented compatibility guidance is favored. This is not a legality claim because no physical region was explicitly selected."
+        ],
+        "score" : 80.4,
+        "title" : "Prefer 5GHz channel 161 (80MHz)"
+      },
+      {
+        "band" : "5GHz",
+        "channel" : 36,
+        "channelWidth" : "80MHz",
+        "confidence" : 0.37,
+        "confidenceLevel" : "low",
+        "kind" : "channel",
+        "reasons" : [
+          "Low overlap pressure from nearby BSSIDs keeps this channel comparatively clean.",
+          "Sparse or shifting scan history limits certainty, so monitor this channel over additional scans.",
+          "This lower 5 GHz channel is commonly used in China deployments, but it ranks behind the cleaner upper non-DFS set when both are available.",
+          "No direct interferers were observed on this candidate during the latest scan."
+        ],
+        "score" : 78.8,
+        "title" : "Prefer 5GHz channel 36 (80MHz)"
+      },
+      {
+        "band" : "5GHz",
+        "channel" : 40,
+        "channelWidth" : "80MHz",
+        "confidence" : 0.37,
+        "confidenceLevel" : "low",
+        "kind" : "channel",
+        "reasons" : [
+          "Low overlap pressure from nearby BSSIDs keeps this channel comparatively clean.",
+          "Sparse or shifting scan history limits certainty, so monitor this channel over additional scans.",
+          "This lower 5 GHz channel is commonly used in China deployments, but it ranks behind the cleaner upper non-DFS set when both are available.",
+          "No direct interferers were observed on this candidate during the latest scan."
+        ],
+        "score" : 78.8,
+        "title" : "Prefer 5GHz channel 40 (80MHz)"
+      },
+      {
+        "band" : "5GHz",
+        "channel" : 44,
+        "channelWidth" : "80MHz",
+        "confidence" : 0.37,
+        "confidenceLevel" : "low",
+        "kind" : "channel",
+        "reasons" : [
+          "Low overlap pressure from nearby BSSIDs keeps this channel comparatively clean.",
+          "Sparse or shifting scan history limits certainty, so monitor this channel over additional scans.",
+          "This lower 5 GHz channel is commonly used in China deployments, but it ranks behind the cleaner upper non-DFS set when both are available.",
+          "No direct interferers were observed on this candidate during the latest scan."
+        ],
+        "score" : 78.8,
+        "title" : "Prefer 5GHz channel 44 (80MHz)"
+      },
+      {
+        "band" : "5GHz",
+        "channel" : 48,
+        "channelWidth" : "80MHz",
+        "confidence" : 0.37,
+        "confidenceLevel" : "low",
+        "kind" : "channel",
+        "reasons" : [
+          "Low overlap pressure from nearby BSSIDs keeps this channel comparatively clean.",
+          "Sparse or shifting scan history limits certainty, so monitor this channel over additional scans.",
+          "This lower 5 GHz channel is commonly used in China deployments, but it ranks behind the cleaner upper non-DFS set when both are available.",
+          "No direct interferers were observed on this candidate during the latest scan."
+        ],
+        "score" : 78.8,
+        "title" : "Prefer 5GHz channel 48 (80MHz)"
+      },
+      {
+        "band" : "2.4GHz",
+        "channel" : 1,
+        "channelWidth" : "20MHz",
+        "confidence" : 0.37,
+        "confidenceLevel" : "low",
+        "kind" : "channel",
+        "reasons" : [
+          "Low overlap pressure from nearby BSSIDs keeps this channel comparatively clean.",
+          "Sparse or shifting scan history limits certainty, so monitor this channel over additional scans.",
+          "China-oriented compatibility guidance keeps 20 MHz operation on 1, 6, or 11 because bonded channels were observed nearby.",
+          "No direct interferers were observed on this candidate during the latest scan."
+        ],
+        "score" : 75.8,
+        "title" : "Prefer 2.4GHz channel 1 (20MHz)"
+      }
+    ],
+    "regionResolution" : {
+      "appliesChinaPolicy" : false,
+      "confidence" : 0.667,
+      "confidenceLevel" : "medium",
+      "inferredCountryCode" : "CN",
+      "mismatchCountryCodes" : [
+        "AU"
+      ],
+      "notes" : [
+        "Nearby router country codes hint at a China deployment, but no explicit physical region was selected. China-oriented guidance stays conservative and must not be treated as a legality claim."
+      ],
+      "observedCountryCodes" : [
+        "AU",
+        "CN"
+      ],
+      "usesConservativeChinaFallback" : true
+    },
+    "stabilityScore" : 0.35,
+    "strongestRSSI" : -44,
+    "warnings" : [
+      {
+        "affectedChannels" : [
+
+        ],
+        "category" : "permissions",
+        "detail" : "The airport backend returned incomplete fields for one or more observations, so the snapshot preserves nil values instead of fabricating data.",
+        "evidence" : [
+
+        ],
+        "id" : "airport-missing-fields",
+        "severity" : "warning",
+        "summary" : "Some airport fields were missing or redacted."
+      },
+      {
+        "affectedChannels" : [
+          6
+        ],
+        "category" : "analysis",
+        "detail" : "At least one 2.4 GHz network is advertising channel bonding above 20 MHz. Recommendations prefer 20 MHz in 2.4 GHz to reduce adjacent-channel spillover.",
+        "evidence" : [
+          "AsusMain_IoT_2G channel=6 rssi=-58"
+        ],
+        "id" : "analysis-40mhz-interference",
+        "severity" : "warning",
+        "summary" : "40 MHz operation in 2.4 GHz is likely widening interference."
+      },
+      {
+        "affectedChannels" : [
+
+        ],
+        "category" : "analysis",
+        "detail" : "Nearby router country codes suggest a China deployment, but this snapshot does not include an explicit user-selected physical region. Recommendations therefore use a conservative China-oriented compatibility profile and must not be treated as a legality determination.",
+        "evidence" : [
+          "inferred-country=CN",
+          "region-confidence=0.667",
+          "observed-country=AU",
+          "observed-country=CN",
+          "mismatch-country=AU"
+        ],
+        "id" : "analysis-region-hint-only",
+        "severity" : "info",
+        "summary" : "China-oriented guidance is hint-only because no physical region was explicitly selected."
+      },
+      {
+        "affectedChannels" : [
+          6,
+          149,
+          153
+        ],
+        "category" : "analysis",
+        "detail" : "Nearby router country codes suggest China, but one or more routers advertise Australia mode. Treat this as a topology or configuration hint only and verify the physical deployment region directly before making compliance decisions.",
+        "evidence" : [
+          "inferred-country=CN",
+          "region-confidence=0.667",
+          "observed-country=AU",
+          "observed-country=CN",
+          "mismatch-country=AU"
+        ],
+        "id" : "analysis-country-mode-hint-mismatch",
+        "severity" : "info",
+        "summary" : "Observed router country mode conflicts with China-oriented environment hints."
+      },
+      {
+        "affectedChannels" : [
+
+        ],
+        "category" : "analysis",
+        "detail" : "Confidence is 45% with a stability score of 35%. The analyzer currently has 1 scan(s) and 0 observation(s) missing noise or SNR support.",
+        "evidence" : [
+          "scan-count=1",
+          "stability-score=0.35",
+          "confidence=0.45"
+        ],
+        "id" : "analysis-low-confidence",
+        "severity" : "info",
+        "summary" : "Recommendation confidence is limited."
+      },
+      {
+        "affectedChannels" : [
+
+        ],
+        "category" : "analysis",
+        "detail" : "Observed guest-style SSIDs (AsusMain_Guest) resemble patterns often used on ASUS-class routers. Treat this as a topology hint only and verify guest isolation or intranet access rules in the router UI before assuming Merlin behavior.",
+        "evidence" : [
+          "confidence=0.6",
+          "guest-count=1"
+        ],
+        "id" : "merlin-guest-ssid-hint",
+        "severity" : "info",
+        "summary" : "Guest SSID naming may reflect ASUS or Merlin guest profiles."
+      },
+      {
+        "affectedChannels" : [
+
+        ],
+        "category" : "analysis",
+        "detail" : "Observed IoT-style SSIDs (AsusMain_IoT_2G) resemble naming used for 2.4 GHz-only or segmented device networks. This does not confirm Merlin by itself, so verify VLAN, LAN-access, and isolation policies directly on the router.",
+        "evidence" : [
+          "confidence=0.62",
+          "iot-count=1"
+        ],
+        "id" : "merlin-iot-ssid-hint",
+        "severity" : "info",
+        "summary" : "IoT SSID naming suggests a dedicated device segment may be configured."
+      }
+    ]
+  },
+  "merlinEvidence" : [
+    {
+      "confidence" : 0.98,
+      "kind" : "confirmedMerlin",
+      "source" : "same-lan-httpTitle:asuswrt-merlin",
+      "summary" : "Same-LAN fingerprint exposes Merlin-specific branding via httpTitle."
+    },
+    {
+      "confidence" : 0.74,
+      "kind" : "vendorHint",
+      "source" : "passive-asus-vendor-signals",
+      "summary" : "Observed 3 passive ASUS vendor signal(s) from BSSID OUI or SSID naming."
+    },
+    {
+      "confidence" : 0.74,
+      "kind" : "topologyHint",
+      "source" : "passive-aimesh-grouping",
+      "summary" : "SSID family 'asusmain' groups 3 radios across 2.4GHz, 5GHz, which looks AiMesh-like."
+    },
+    {
+      "confidence" : 0.6,
+      "kind" : "topologyHint",
+      "source" : "passive-guest-ssid-patterns",
+      "summary" : "Guest SSID naming patterns are present in the current scan set."
+    },
+    {
+      "confidence" : 0.62,
+      "kind" : "topologyHint",
+      "source" : "passive-iot-ssid-patterns",
+      "summary" : "IoT-focused SSID naming patterns are present in the current scan set."
+    }
+  ],
+  "provenance" : {
+    "observationSources" : [
+      {
+        "backend" : "airport",
+        "detail" : "Parsed from private airport scan output.",
+        "observationCount" : 3
+      }
+    ],
+    "observedBackends" : [
+      "airport"
+    ],
+    "recommendedBackend" : "airport",
+    "supportedExports" : [
+      {
+        "format" : "json",
+        "includesProvenance" : true,
+        "includesWarnings" : true
+      },
+      {
+        "format" : "text",
+        "includesProvenance" : true,
+        "includesWarnings" : true
+      }
+    ]
+  },
+  "regionNotes" : [
+    "Nearby router country codes hint at a China deployment, but no explicit physical region was selected. China-oriented guidance stays conservative and must not be treated as a legality claim.",
+    "Observed router country codes: AU, CN.",
+    "Country-mode mismatch signals: AU."
+  ],
+  "schemaVersion" : "1.0",
+  "scopeLimitations" : [
+    "macOS scan APIs can miss SSID, BSSID, noise, channel-width, or country-code fields; missing values stay empty instead of being fabricated.",
+    "Private `airport` access is best-effort only and can disappear or fail on future macOS releases.",
+    "Same-LAN probing is unavailable in stock builds unless a custom probe implementation is injected.",
+    "No explicit physical region was selected, so China-oriented guidance is compatibility-only and not a legality determination."
+  ],
+  "snapshot" : {
+    "capabilities" : {
+      "airport" : {
+        "detail" : "present",
+        "isPreferred" : true,
+        "name" : "airport",
+        "path" : "\/System\/Library\/PrivateFrameworks\/Apple80211.framework\/Versions\/Current\/Resources\/airport",
+        "state" : "available"
+      },
+      "coreWLAN" : {
+        "detail" : "available",
+        "isPreferred" : false,
+        "name" : "CoreWLAN",
+        "state" : "available"
+      },
+      "diagnostics" : [
+        {
+          "detail" : "present",
+          "isPreferred" : false,
+          "name" : "system_profiler",
+          "path" : "\/usr\/sbin\/system_profiler",
+          "state" : "available"
+        }
+      ],
+      "recommendedBackend" : "airport"
+    },
+    "capturedAt" : "2025-01-15T00:00:00Z",
+    "interfaceName" : "en0",
+    "merlinEvidence" : [
+
+    ],
+    "observations" : [
+      {
+        "band" : "5GHz",
+        "bssid" : "04:d9:f5:00:00:01",
+        "channelWidth" : "80MHz",
+        "countryCode" : "CN",
+        "id" : "asus-main-5g",
+        "isHTEnabled" : true,
+        "missingFields" : [
+          {
+            "detail" : "SNR can be derived from RSSI and noise during analysis.",
+            "field" : "snr",
+            "reason" : "notReported"
+          }
+        ],
+        "noise" : -92,
+        "primaryChannel" : 149,
+        "rssi" : -44,
+        "security" : "WPA2\/WPA3 Personal",
+        "source" : {
+          "backend" : "airport",
+          "detail" : "Parsed from private airport scan output."
+        },
+        "ssid" : "AsusMain_5G"
+      },
+      {
+        "band" : "5GHz",
+        "bssid" : "04:d9:f5:00:00:02",
+        "channelWidth" : "80MHz",
+        "countryCode" : "AU",
+        "id" : "asus-guest-5g",
+        "isHTEnabled" : true,
+        "missingFields" : [
+          {
+            "detail" : "SNR can be derived from RSSI and noise during analysis.",
+            "field" : "snr",
+            "reason" : "notReported"
+          }
+        ],
+        "noise" : -91,
+        "primaryChannel" : 153,
+        "rssi" : -52,
+        "security" : "WPA2 Personal",
+        "source" : {
+          "backend" : "airport",
+          "detail" : "Parsed from private airport scan output."
+        },
+        "ssid" : "AsusMain_Guest"
+      },
+      {
+        "band" : "2.4GHz",
+        "bssid" : "04:d9:f5:00:00:03",
+        "channelWidth" : "40MHz",
+        "countryCode" : "CN",
+        "id" : "asus-iot-24g",
+        "isHTEnabled" : true,
+        "missingFields" : [
+          {
+            "detail" : "SNR can be derived from RSSI and noise during analysis.",
+            "field" : "snr",
+            "reason" : "notReported"
+          }
+        ],
+        "noise" : -90,
+        "primaryChannel" : 6,
+        "rssi" : -58,
+        "security" : "WPA2 Personal",
+        "source" : {
+          "backend" : "airport",
+          "detail" : "Parsed from private airport scan output."
+        },
+        "ssid" : "AsusMain_IoT_2G"
+      }
+    ],
+    "recommendations" : [
+
+    ],
+    "sameLANFingerprints" : [
+      {
+        "detail" : "Router admin page title contained ASUSWRT-Merlin branding.",
+        "kind" : "httpTitle",
+        "source" : "http:\/\/router.asus.com",
+        "value" : "ASUSWRT-Merlin"
+      }
+    ],
+    "supportedExports" : [
+      {
+        "format" : "json",
+        "includesProvenance" : true,
+        "includesWarnings" : true
+      },
+      {
+        "format" : "text",
+        "includesProvenance" : true,
+        "includesWarnings" : true
+      }
+    ],
+    "warnings" : [
+      {
+        "affectedChannels" : [
+
+        ],
+        "category" : "permissions",
+        "detail" : "The airport backend returned incomplete fields for one or more observations, so the snapshot preserves nil values instead of fabricating data.",
+        "evidence" : [
+
+        ],
+        "id" : "airport-missing-fields",
+        "severity" : "warning",
+        "summary" : "Some airport fields were missing or redacted."
+      }
+    ]
+  },
+  "summary" : {
+    "capturedAt" : "2025-01-15T00:00:00Z",
+    "confidence" : 0.45,
+    "confidenceLevel" : "low",
+    "interfaceName" : "en0",
+    "networkCount" : 3,
+    "stabilityScore" : 0.35,
+    "strongestRSSI" : -44,
+    "topRecommendation" : {
+      "band" : "5GHz",
+      "channel" : 161,
+      "channelWidth" : "80MHz",
+      "confidence" : 0.37,
+      "confidenceLevel" : "low",
+      "kind" : "channel",
+      "reasons" : [
+        "Low overlap pressure from nearby BSSIDs keeps this channel comparatively clean.",
+        "Sparse or shifting scan history limits certainty, so monitor this channel over additional scans.",
+        "China-oriented compatibility guidance prefers upper non-DFS channels 149, 153, 157, and 161 when they are clean.",
+        "Nearby router country codes hint at China, so conservative China-oriented compatibility guidance is favored. This is not a legality claim because no physical region was explicitly selected."
+      ],
+      "score" : 80.4,
+      "title" : "Prefer 5GHz channel 161 (80MHz)"
+    }
+  },
+  "warnings" : [
+    {
+      "affectedChannels" : [
+
+      ],
+      "category" : "permissions",
+      "detail" : "The airport backend returned incomplete fields for one or more observations, so the snapshot preserves nil values instead of fabricating data.",
+      "evidence" : [
+
+      ],
+      "id" : "airport-missing-fields",
+      "severity" : "warning",
+      "summary" : "Some airport fields were missing or redacted."
+    },
+    {
+      "affectedChannels" : [
+        6
+      ],
+      "category" : "analysis",
+      "detail" : "At least one 2.4 GHz network is advertising channel bonding above 20 MHz. Recommendations prefer 20 MHz in 2.4 GHz to reduce adjacent-channel spillover.",
+      "evidence" : [
+        "AsusMain_IoT_2G channel=6 rssi=-58"
+      ],
+      "id" : "analysis-40mhz-interference",
+      "severity" : "warning",
+      "summary" : "40 MHz operation in 2.4 GHz is likely widening interference."
+    },
+    {
+      "affectedChannels" : [
+
+      ],
+      "category" : "analysis",
+      "detail" : "Nearby router country codes suggest a China deployment, but this snapshot does not include an explicit user-selected physical region. Recommendations therefore use a conservative China-oriented compatibility profile and must not be treated as a legality determination.",
+      "evidence" : [
+        "inferred-country=CN",
+        "region-confidence=0.667",
+        "observed-country=AU",
+        "observed-country=CN",
+        "mismatch-country=AU"
+      ],
+      "id" : "analysis-region-hint-only",
+      "severity" : "info",
+      "summary" : "China-oriented guidance is hint-only because no physical region was explicitly selected."
+    },
+    {
+      "affectedChannels" : [
+        6,
+        149,
+        153
+      ],
+      "category" : "analysis",
+      "detail" : "Nearby router country codes suggest China, but one or more routers advertise Australia mode. Treat this as a topology or configuration hint only and verify the physical deployment region directly before making compliance decisions.",
+      "evidence" : [
+        "inferred-country=CN",
+        "region-confidence=0.667",
+        "observed-country=AU",
+        "observed-country=CN",
+        "mismatch-country=AU"
+      ],
+      "id" : "analysis-country-mode-hint-mismatch",
+      "severity" : "info",
+      "summary" : "Observed router country mode conflicts with China-oriented environment hints."
+    },
+    {
+      "affectedChannels" : [
+
+      ],
+      "category" : "analysis",
+      "detail" : "Confidence is 45% with a stability score of 35%. The analyzer currently has 1 scan(s) and 0 observation(s) missing noise or SNR support.",
+      "evidence" : [
+        "scan-count=1",
+        "stability-score=0.35",
+        "confidence=0.45"
+      ],
+      "id" : "analysis-low-confidence",
+      "severity" : "info",
+      "summary" : "Recommendation confidence is limited."
+    },
+    {
+      "affectedChannels" : [
+
+      ],
+      "category" : "analysis",
+      "detail" : "Observed guest-style SSIDs (AsusMain_Guest) resemble patterns often used on ASUS-class routers. Treat this as a topology hint only and verify guest isolation or intranet access rules in the router UI before assuming Merlin behavior.",
+      "evidence" : [
+        "confidence=0.6",
+        "guest-count=1"
+      ],
+      "id" : "merlin-guest-ssid-hint",
+      "severity" : "info",
+      "summary" : "Guest SSID naming may reflect ASUS or Merlin guest profiles."
+    },
+    {
+      "affectedChannels" : [
+
+      ],
+      "category" : "analysis",
+      "detail" : "Observed IoT-style SSIDs (AsusMain_IoT_2G) resemble naming used for 2.4 GHz-only or segmented device networks. This does not confirm Merlin by itself, so verify VLAN, LAN-access, and isolation policies directly on the router.",
+      "evidence" : [
+        "confidence=0.62",
+        "iot-count=1"
+      ],
+      "id" : "merlin-iot-ssid-hint",
+      "severity" : "info",
+      "summary" : "IoT SSID naming suggests a dedicated device segment may be configured."
+    }
+  ]
+}

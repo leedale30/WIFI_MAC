@@ -1,0 +1,144 @@
+{
+  "capabilities" : {
+    "airport" : {
+      "detail" : "present",
+      "isPreferred" : true,
+      "name" : "airport",
+      "path" : "\/System\/Library\/PrivateFrameworks\/Apple80211.framework\/Versions\/Current\/Resources\/airport",
+      "state" : "available"
+    },
+    "coreWLAN" : {
+      "detail" : "available",
+      "isPreferred" : false,
+      "name" : "CoreWLAN",
+      "state" : "available"
+    },
+    "diagnostics" : [
+      {
+        "detail" : "present",
+        "isPreferred" : false,
+        "name" : "system_profiler",
+        "path" : "\/usr\/sbin\/system_profiler",
+        "state" : "available"
+      }
+    ],
+    "recommendedBackend" : "airport"
+  },
+  "capturedAt" : "2025-01-15T00:00:00Z",
+  "interfaceName" : "en0",
+  "merlinEvidence" : [
+
+  ],
+  "observations" : [
+    {
+      "band" : "5GHz",
+      "bssid" : "04:d9:f5:00:00:01",
+      "channelWidth" : "80MHz",
+      "countryCode" : "CN",
+      "id" : "asus-main-5g",
+      "isHTEnabled" : true,
+      "missingFields" : [
+        {
+          "detail" : "SNR can be derived from RSSI and noise during analysis.",
+          "field" : "snr",
+          "reason" : "notReported"
+        }
+      ],
+      "noise" : -92,
+      "primaryChannel" : 149,
+      "rssi" : -44,
+      "security" : "WPA2\/WPA3 Personal",
+      "source" : {
+        "backend" : "airport",
+        "detail" : "Parsed from private airport scan output."
+      },
+      "ssid" : "AsusMain_5G"
+    },
+    {
+      "band" : "5GHz",
+      "bssid" : "04:d9:f5:00:00:02",
+      "channelWidth" : "80MHz",
+      "countryCode" : "AU",
+      "id" : "asus-guest-5g",
+      "isHTEnabled" : true,
+      "missingFields" : [
+        {
+          "detail" : "SNR can be derived from RSSI and noise during analysis.",
+          "field" : "snr",
+          "reason" : "notReported"
+        }
+      ],
+      "noise" : -91,
+      "primaryChannel" : 153,
+      "rssi" : -52,
+      "security" : "WPA2 Personal",
+      "source" : {
+        "backend" : "airport",
+        "detail" : "Parsed from private airport scan output."
+      },
+      "ssid" : "AsusMain_Guest"
+    },
+    {
+      "band" : "2.4GHz",
+      "bssid" : "04:d9:f5:00:00:03",
+      "channelWidth" : "40MHz",
+      "countryCode" : "CN",
+      "id" : "asus-iot-24g",
+      "isHTEnabled" : true,
+      "missingFields" : [
+        {
+          "detail" : "SNR can be derived from RSSI and noise during analysis.",
+          "field" : "snr",
+          "reason" : "notReported"
+        }
+      ],
+      "noise" : -90,
+      "primaryChannel" : 6,
+      "rssi" : -58,
+      "security" : "WPA2 Personal",
+      "source" : {
+        "backend" : "airport",
+        "detail" : "Parsed from private airport scan output."
+      },
+      "ssid" : "AsusMain_IoT_2G"
+    }
+  ],
+  "recommendations" : [
+
+  ],
+  "sameLANFingerprints" : [
+    {
+      "detail" : "Router admin page title contained ASUSWRT-Merlin branding.",
+      "kind" : "httpTitle",
+      "source" : "http:\/\/router.asus.com",
+      "value" : "ASUSWRT-Merlin"
+    }
+  ],
+  "supportedExports" : [
+    {
+      "format" : "json",
+      "includesProvenance" : true,
+      "includesWarnings" : true
+    },
+    {
+      "format" : "text",
+      "includesProvenance" : true,
+      "includesWarnings" : true
+    }
+  ],
+  "warnings" : [
+    {
+      "affectedChannels" : [
+
+      ],
+      "category" : "permissions",
+      "detail" : "The airport backend returned incomplete fields for one or more observations, so the snapshot preserves nil values instead of fabricating data.",
+      "evidence" : [
+
+      ],
+      "id" : "airport-missing-fields",
+      "severity" : "warning",
+      "summary" : "Some airport fields were missing or redacted."
+    }
+  ]
+}

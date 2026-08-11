@@ -1,0 +1,34 @@
+# Swift Package Manager
+.build/
+.swiftpm/
+Package.resolved
+Package*.resolved
+
+# Xcode
+*.xcodeproj/
+*.xcworkspace/
+xcuserdata/
+DerivedData/
+*.xcodeproj
+*.xcworkspace
+
+# Build artifacts
+*.o
+*.dia
+*.swiftmodule
+*.swiftdoc
+*.swiftsourceinfo
+*.abi.json
+*.pcm
+
+# macOS
+.DS_Store
+
+# Trae workspace metadata
+.trae/
+
+# Secrets / local env
+.env
+.env.local
+*.pem
+*.key
