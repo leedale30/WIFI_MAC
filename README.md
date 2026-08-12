@@ -19,6 +19,25 @@
 
 ---
 
+## Table of contents
+
+- [Why](#why)
+- [Highlights](#highlights)
+- [Architecture](#architecture)
+- [Installation](#installation)
+- [Usage](#usage)
+  - [CLI](#cli)
+  - [GUI](#gui)
+  - [Exports](#exports)
+  - [Common workflows](#common-workflows)
+- [Backend selection](#backend-selection)
+- [Permissions & degraded mode](#permissions--degraded-mode)
+- [Project structure](#project-structure)
+- [Verification](#verification)
+- [Troubleshooting](#troubleshooting)
+- [Roadmap & non-goals](#roadmap--non-goals)
+- [License](#license)
+
 ## Why
 
 Dedicated RF hardware and enterprise spectrum tools are overkill when you just want to pick a cleaner 5 GHz channel or sanity-check an ASUS Merlin deployment. WIFI_MAC stays honest about what macOS actually exposes: it ranks channels, surfaces Merlin hints, and tells you — in plain language — when macOS redacted the data instead of inventing it.
@@ -65,44 +84,300 @@ graph TD
 
 Each layer depends only on `WiFiDomain` (and `WiFiAnalysis` for reporting), so capture churn never leaks into analysis or UI. The boundary is enforced by `ArchitectureBoundariesTests`.
 
-## Requirements
+## Installation
 
-- macOS 13 or newer
-- Xcode 16 or a Swift 6 toolchain
-- A Mac with Wi-Fi hardware for live scans
+### Prerequisites
 
-## Quick start
+| Requirement | Minimum version | How to check |
+|---|---|---|
+| macOS | 13 (Ventura) | `sw_vers` |
+| Swift toolchain | 6.0 | `swift --version` |
+| Xcode command-line tools | Xcode 16 or Swift 6 toolchain | `xcode-select -p` |
+| Wi-Fi hardware | Built-in Apple Silicon or Intel Mac Wi-Fi | System Information > Network > Wi-Fi |
+
+### Step 1 — Clone
 
 ```bash
 git clone https://github.com/leedale30/WIFI_MAC.git
 cd WIFI_MAC
+```
+
+### Step 2 — Build
+
+```bash
 swift build
+```
+
+This compiles all seven modules and produces two executables:
+
+- `.build/<arch>-apple-macosx/debug/WiFiCLI` — the command-line tool
+- `.build/<arch>-apple-macosx/debug/WiFiGUIApp` — the SwiftUI app
+
+> **Sandbox note:** If `swift build` fails with `sandbox-exec: Operation not permitted`, add `--disable-sandbox`:
+> ```bash
+> swift build --disable-sandbox
+> ```
+
+### Step 3 — Verify the build
+
+```bash
+swift test                 # 53 tests across 8 suites
+swift run WiFiCLI capabilities
+```
+
+You should see capability output listing `airport`, `CoreWLAN`, and `system_profiler` backends.
+
+### Step 4 — (Optional) Build a release binary
+
+```bash
+swift build -c release
+```
+
+Release binaries land in `.build/<arch>-apple-macosx/release/`.
+
+### Step 5 — (Optional) Create a launchable .app bundle
+
+The `WiFiGUIApp` binary runs fine from the terminal, but macOS will not foreground its window reliably without a bundle wrapper. To create one:
+
+```bash
+APP_DIR="$HOME/Applications/WiFiAnalyzer.app/Contents"
+mkdir -p "$APP_DIR/MacOS"
+cp .build/release/WiFiGUIApp "$APP_DIR/MacOS/WiFiGUIApp"
+
+cat > "$APP_DIR/Info.plist" << 'PLIST'
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" \
+  "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+  <key>CFBundleName</key>           <string>WiFi Analyzer</string>
+  <key>CFBundleDisplayName</key>    <string>WiFi Analyzer</string>
+  <key>CFBundleIdentifier</key>     <string>com.leedale30.wifianalyzer</string>
+  <key>CFBundleVersion</key>        <string>1.0</string>
+  <key>CFBundleExecutable</key>     <string>WiFiGUIApp</string>
+  <key>CFBundlePackageType</key>    <string>APPL</string>
+  <key>NSHighResolutionCapable</key> <true/>
+</dict>
+</plist>
+PLIST
+
+open "$HOME/Applications/WiFiAnalyzer.app"
+```
+
+### Step 6 — (Optional) Add the CLI to your PATH
+
+```bash
+sudo cp .build/release/WiFiCLI /usr/local/bin/wifi-analyzer
+wifi-analyzer scan
+```
+
+## Usage
+
+### CLI
+
+The CLI is the primary interface for scripting and automation. All commands exit `0` on success and non-zero on failure.
+
+#### Commands
+
+| Command | Purpose |
+|---|---|
+| `scan` | Run a Wi-Fi scan and print a human-readable report |
+| `scan --json` | Same scan, machine-readable JSON |
+| `capabilities` | Show detected backend capability state |
+| `diagnostics` | Capability state + scope limits in one place (best for support handoff) |
+| `export` | Write a report file to disk |
+| `analyze` | Alias of `scan` (same report path) |
+| `channel-analysis` | Alias of `scan` (same report path) |
+
+#### Flags
+
+| Flag | Applies to | Effect |
+|---|---|---|
+| `--json` | `scan`, `diagnostics`, `export` | Emit JSON instead of text |
+| `--interface <name>` | `scan`, `diagnostics` | Force CoreWLAN to target a specific interface (e.g. `en0`) |
+| `--same-lan` | `scan` | Enable same-LAN fingerprint probing (extension hook — stock builds ship no active probe) |
+| `--format <json\|text>` | `export` | Output format for the exported file |
+| `--output <path>` | `export` | Destination file path |
+
+#### Examples
+
+**Basic scan (text output):**
+
+```bash
 swift run WiFiCLI scan
 ```
 
-Or launch the GUI:
+Output (abbreviated):
+
+```
+Wi-Fi Analyzer Report
+Captured: 2026-08-11T10:02:15Z
+Interface: en1
+Observed networks: 8
+Source backends: coreWLAN
+Strongest RSSI: -59 dBm
+Stability: 35%
+Confidence: 45% (low)
+
+Top Findings:
+- Prefer 5GHz channel 161 (80MHz) [score: 71.4, confidence: 45%]
+- 4 warning(s) require review before making a final channel change.
+
+Warnings:
+- [WARNING] Some CoreWLAN fields were missing or redacted.
+- [WARNING] airport integration is unavailable on this host.
+- [WARNING] Overlapping 2.4 GHz channels are increasing adjacent-channel contention.
+
+Ranked Recommendations:
+1. Prefer 5GHz channel 161 (80MHz) | band: 5GHz | channel: 161 | width: 80MHz | score: 71.4 | confidence: 45%
+
+Observed Networks:
+- corewlan-0 | band: 2.4GHz | channel: 6 | RSSI: -61 dBm | SNR: 29 dB | source: coreWLAN
+- corewlan-1 | band: 5GHz | channel: 149 | RSSI: -64 dBm | SNR: 26 dB | source: coreWLAN
+...
+```
+
+**JSON scan (for piping into `jq` or other tools):**
+
+```bash
+swift run WiFiCLI scan --json | jq '.summary'
+```
+
+```json
+{
+  "capturedAt" : "2026-08-11T10:02:15Z",
+  "interfaceName" : "en1",
+  "networkCount" : 8,
+  "strongestRSSI" : -59,
+  "stabilityScore" : 0.35,
+  "confidence" : 0.45,
+  "confidenceLevel" : "low",
+  "topRecommendation" : {
+    "title" : "Prefer 5GHz channel 161 (80MHz)",
+    "band" : "5GHz",
+    "channel" : 161,
+    "channelWidth" : "80MHz",
+    "score" : 71.4,
+    "confidence" : 0.45
+  }
+}
+```
+
+**Target a specific interface:**
+
+```bash
+swift run WiFiCLI scan --interface en0
+```
+
+**Check backend capabilities:**
+
+```bash
+swift run WiFiCLI capabilities
+```
+
+```
+Recommended backend: airport
+
+Backend capabilities:
+- airport: available [preferred]
+  path: /System/Library/PrivateFrameworks/Apple80211.framework/Versions/Current/Resources/airport
+- CoreWLAN: available
+- system_profiler: available
+  path: /usr/sbin/system_profiler
+```
+
+**Run diagnostics (best for support handoff):**
+
+```bash
+swift run WiFiCLI diagnostics
+```
+
+Diagnostics combines capability state, scan status, and scope limits in a single report. Use this when filing issues or asking for help.
+
+### GUI
+
+Launch the SwiftUI app:
 
 ```bash
 swift run WiFiGUIApp
 ```
 
-> If `swift build` fails with `sandbox-exec: Operation not permitted` on your machine, run with `--disable-sandbox`.
+Or if you created the `.app` bundle:
 
-## CLI reference
+```bash
+open ~/Applications/WiFiAnalyzer.app
+```
 
-| Command | Purpose |
+#### GUI layout
+
+| Panel | Content |
 |---|---|
-| `swift run WiFiCLI capabilities` | Show detected backend capability state |
-| `swift run WiFiCLI scan` | Human-readable scan report |
-| `swift run WiFiCLI scan --json` | Machine-readable scan |
-| `swift run WiFiCLI diagnostics` | Capability state + scope limits in one place (best for support handoff) |
-| `swift run WiFiCLI diagnostics --interface en0` | Force CoreWLAN interface targeting |
-| `swift run WiFiCLI export --format json --output ./wifi-report.json` | Export a report to disk |
+| **Left sidebar** | Navigation: Dashboard, Networks, Channel Analysis, History & Comparison |
+| **Center area** | Summary cards (network count, strongest RSSI, confidence, stability, region, top channel), top findings, warnings, scope limits |
+| **Right inspector** | Selected network details: band, channel, width, security, RSSI, noise, SNR, overlap pressure, composite score, missing fields |
+| **Toolbar** | Run Scan, Export JSON, Export Text, Hide/Show Inspector, Disassociate |
 
-Notes:
-- `scan`, `analyze`, and `channel-analysis` share the same report path today.
-- `--interface` only works through CoreWLAN; the private `airport` backend cannot target an interface.
-- `--same-lan` is an extension hook — stock builds ship no active same-LAN probe.
+#### Typical GUI session
+
+1. Launch the app — the dashboard shows an empty state explaining why no data is present yet.
+2. Click **Run Scan** (or **Run First Scan** on first launch).
+3. Summary cards populate with live network data.
+4. Click any network in the list to inspect it in the right panel.
+5. Use **Export JSON** or **Export Text** to save a report to disk.
+6. Switch to **Channel Analysis** in the sidebar for the ranked recommendation view.
+
+### Exports
+
+Both CLI and GUI produce the same deterministic report format. Reports include:
+
+- **Snapshot** — raw scan data (interface, observations, capabilities, warnings)
+- **Analysis** — ranked recommendations, stability score, confidence, region resolution
+- **Summary** — captured-at, network count, strongest RSSI, top recommendation
+- **Provenance** — recommended backend, observed backends, per-source observation counts
+- **Warnings** — severity, category, summary, detail
+- **Region notes** — country-code evidence, mismatch signals
+- **Scope limitations** — what macOS did not expose and why
+- **Merlin evidence** — confirmed detections and topology hints
+
+**Export to a file (CLI):**
+
+```bash
+swift run WiFiCLI export --format json --output ./wifi-report.json
+swift run WiFiCLI export --format text --output ./wifi-report.txt
+```
+
+**Export to a file (GUI):**
+
+Click **Export JSON** or **Export Text** in the toolbar and choose a save location.
+
+### Common workflows
+
+**Pick a cleaner 5 GHz channel:**
+
+```bash
+swift run WiFiCLI scan
+# Read the "Ranked Recommendations" section
+# Cross-check with the "Observed Networks" list for overlap
+```
+
+**Audit an ASUS Merlin deployment:**
+
+```bash
+swift run WiFiCLI scan --json | jq '.merlinEvidence'
+```
+
+**Automate periodic scans (cron):**
+
+```bash
+# Save a JSON report every hour
+0 * * * * cd /path/to/WIFI_MAC && swift run WiFiCLI scan --json > /tmp/wifi-$(date +\%Y\%m\%d-\%H\%M).json
+```
+
+**Pipe into `jq` for quick channel overview:**
+
+```bash
+swift run WiFiCLI scan --json | jq '.analysis.recommendations[] | {channel, band, score, confidence}'
+```
 
 ## Backend selection
 
@@ -117,6 +392,8 @@ flowchart TD
     C -- no --> F[Fail closed<br/>no fabricated result]
     E --> D
 ```
+
+WIFI_MAC prefers the private `airport` backend because it exposes more fields (BSSID, noise, country code, channel width). When `airport` is unavailable or fails, it falls back to `CoreWLAN` and attaches a degraded-mode warning. If neither backend works, the scan fails closed — no fabricated results.
 
 ## Permissions & degraded mode
 
@@ -148,11 +425,22 @@ Typical causes of reduced fidelity: ungranted location/Wi-Fi permissions, a pres
 ## Verification
 
 ```bash
-swift test            # 53 tests across 8 suites
+swift test                 # 53 tests across 8 suites
 swift build
 swift build --product WiFiGUIApp
 swift run WiFiCLI diagnostics
 ```
+
+## Troubleshooting
+
+| Symptom | Cause | Fix |
+|---|---|---|
+| `sandbox-exec: Operation not permitted` | SwiftPM sandbox blocks file system access | Run with `--disable-sandbox` |
+| `airport` backend reported unavailable | macOS removed or restricted the private framework | Expected on some macOS versions; CoreWLAN fallback covers basic scans |
+| GUI window does not appear | Bare SwiftPM binary is not foregrounded by macOS | Create an `.app` bundle wrapper (see [Installation Step 5](#step-5--optional-create-a-launchable-app-bundle)) |
+| `Strongest RSSI: n/a` in report | macOS redacted Wi-Fi metadata (permissions or OS limits) | Grant Wi-Fi/location permissions if prompted; otherwise the `nil` is intentional |
+| `--interface en0` has no effect | The `airport` backend cannot target an interface | Only CoreWLAN honors `--interface`; if `airport` is active, the flag is ignored |
+| `swift run WiFiGUIApp` exits immediately | Missing entitlements or sandbox restrictions on the terminal | Run from a properly sandboxed terminal or use the `.app` bundle |
 
 ## Roadmap & non-goals
 
